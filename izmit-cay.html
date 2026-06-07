@@ -1,0 +1,2126 @@
+live bhdhdhdhh<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izmit Çay — Турецкий ресторан в Ташкенте</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --gold: #C8972A;
+  --gold-light: #E4B84A;
+  --gold-pale: #F5E6C0;
+  --brown-dark: #2A1A0A;
+  --brown-mid: #4A2E10;
+  --brown-warm: #7A4A1E;
+  --cream: #FAF5EC;
+  --cream-dark: #F0E8D5;
+  --white: #FFFFFF;
+  --text-dark: #1A0F05;
+  --text-mid: #5A3A18;
+  --text-light: #8A6240;
+  --shadow-gold: rgba(200,151,42,0.3);
+  --shadow-dark: rgba(26,15,5,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--brown-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ============================================================
+   ORNAMENTAL PATTERNS (SVG backgrounds)
+   ============================================================ */
+.arabesque-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8972A' fill-opacity='0.07'%3E%3Cpath d='M30 0c16.569 0 30 13.431 30 30 0 16.569-13.431 30-30 30C13.431 60 0 46.569 0 30 0 13.431 13.431 0 30 0zm0 6C16.745 6 6 16.745 6 30s10.745 24 24 24 24-10.745 24-24S43.255 6 30 6zm0 6c9.941 0 18 8.059 18 18s-8.059 18-18 18S12 39.941 12 30s8.059-18 18-18z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 70px;
+  background: rgba(26,15,5,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,151,42,0.25);
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.7rem;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 3px;
+  display: block;
+  line-height: 1;
+  margin-top: -4px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--gold);
+  transition: right 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { right: 0; }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--brown-dark) !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2px;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  transition: background 0.3s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 70px; left: 0; right: 0;
+  background: rgba(26,15,5,0.97);
+  padding: 1.5rem 5%;
+  flex-direction: column;
+  gap: 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(200,151,42,0.25);
+}
+
+.mobile-menu a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(200,151,42,0.12);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold-light); }
+.mobile-menu.open { display: flex; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(26,15,5,0.75) 0%, rgba(42,24,10,0.6) 50%, rgba(74,46,16,0.8) 100%),
+    url('https://images.unsplash.com/photo-1502998070258-dc1338445ac2?w=1800&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.12); }
+}
+
+/* Turkish geometric overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, transparent 40%, rgba(26,15,5,0.5) 100%);
+  pointer-events: none;
+}
+
+/* Ornamental border top & bottom */
+.hero-border-top,
+.hero-border-bottom {
+  position: absolute;
+  left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  pointer-events: none;
+}
+.hero-border-top { top: 70px; }
+.hero-border-bottom { bottom: 0; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 5%;
+  animation: heroFadeIn 1.2s ease-out both;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  animation: heroFadeIn 1.2s 0.2s ease-out both;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  animation: heroFadeIn 1.2s 0.35s ease-out both;
+}
+
+.hero-title em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.8);
+  max-width: 540px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  animation: heroFadeIn 1.2s 0.5s ease-out both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: heroFadeIn 1.2s 0.65s ease-out both;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--brown-dark);
+  padding: 0.9rem 2rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px var(--shadow-gold); }
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  padding: 0.9rem 2rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.5);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: heroFadeIn 1.5s 1s ease-out both;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50%      { transform: scaleY(0.5); opacity: 0.4; }
+}
+
+/* ============================================================
+   SECTION COMMON
+   ============================================================ */
+section { padding: 6rem 5%; }
+
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--brown-dark);
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.divider-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.divider-line:last-child {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.divider-ornament {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+  font-weight: 300;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about {
+  background: var(--brown-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+#about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8972A' fill-opacity='0.05'%3E%3Cpath d='M40 0L80 40L40 80L0 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+#about .section-label { color: var(--gold); }
+#about .section-title { color: var(--white); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.about-image-frame {
+  position: absolute;
+  inset: -16px;
+  border: 1px solid rgba(200,151,42,0.3);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.about-image-frame::before,
+.about-image-frame::after {
+  content: '✦';
+  position: absolute;
+  color: var(--gold);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.about-image-frame::before { top: -0.6rem; left: -0.6rem; }
+.about-image-frame::after  { bottom: -0.6rem; right: -0.6rem; }
+
+.about-text .section-label,
+.about-text .section-title { text-align: left; }
+
+.about-body {
+  color: rgba(255,255,255,0.72);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.about-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.stat-item { text-align: center; }
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-top: 0.4rem;
+}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+#menu {
+  background: var(--cream);
+}
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.menu-tab {
+  background: transparent;
+  border: 1px solid rgba(200,151,42,0.3);
+  color: var(--text-mid);
+  padding: 0.55rem 1.3rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+
+.menu-tab:hover,
+.menu-tab.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--brown-dark);
+  font-weight: 700;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.menu-card {
+  background: var(--white);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(74,46,16,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: none;
+}
+
+.menu-card.visible {
+  display: block;
+  animation: cardFadeIn 0.4s ease-out both;
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 35px rgba(74,46,16,0.14);
+}
+
+.menu-card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-card-body { padding: 1.3rem; }
+
+.menu-card-category {
+  font-size: 0.68rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.menu-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  margin-bottom: 0.5rem;
+}
+
+.menu-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.menu-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--cream-dark);
+  padding-top: 0.9rem;
+}
+
+.menu-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.menu-badge {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  background: var(--cream-dark);
+  color: var(--text-mid);
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+#gallery {
+  background: var(--brown-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+#gallery .section-label { color: var(--gold); }
+#gallery .section-title { color: var(--white); }
+#gallery .section-desc { color: rgba(255,255,255,0.55); }
+
+.gallery-masonry {
+  columns: 4;
+  column-gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,15,5,0.8) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+.gallery-item-label {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+#reviews {
+  background: var(--cream);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.8rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.review-card {
+  background: var(--white);
+  border-radius: 4px;
+  padding: 2rem;
+  box-shadow: 0 2px 20px rgba(74,46,16,0.07);
+  border-left: 3px solid var(--gold);
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.review-card:hover { transform: translateY(-4px); }
+
+.review-quote {
+  font-size: 3rem;
+  color: var(--gold-pale);
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+  margin-bottom: -0.5rem;
+}
+
+.review-text {
+  font-size: 0.97rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.review-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-pale);
+}
+
+.review-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--brown-dark);
+}
+
+.review-date {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   BOOKING
+   ============================================================ */
+#booking {
+  background: var(--brown-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+#booking::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,151,42,0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#booking .section-label { color: var(--gold); }
+#booking .section-title { color: var(--white); }
+#booking .section-desc { color: rgba(255,255,255,0.5); }
+
+.booking-form {
+  max-width: 720px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,151,42,0.2);
+  border-radius: 4px;
+  padding: 3rem;
+  position: relative;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-label {
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.form-input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200,151,42,0.25);
+  border-radius: 2px;
+  padding: 0.85rem 1rem;
+  color: var(--white);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  width: 100%;
+}
+
+.form-input::placeholder { color: rgba(255,255,255,0.25); }
+
+.form-input:focus {
+  border-color: var(--gold);
+  background: rgba(200,151,42,0.07);
+}
+
+.form-input option { background: var(--brown-dark); color: var(--white); }
+
+.booking-submit {
+  margin-top: 1.5rem;
+  width: 100%;
+  background: var(--gold);
+  color: var(--brown-dark);
+  border: none;
+  padding: 1rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.booking-submit:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(200,151,42,0.3);
+}
+
+.booking-success {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+}
+
+/* ============================================================
+   CONTACTS
+   ============================================================ */
+#contacts {
+  background: var(--cream-dark);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--brown-dark);
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-detail {}
+.contact-detail strong {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+.contact-detail span, .contact-detail a {
+  color: var(--brown-dark);
+  font-size: 0.97rem;
+  text-decoration: none;
+  line-height: 1.5;
+  display: block;
+}
+
+.contact-detail a:hover { color: var(--gold); }
+
+.map-embed {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 25px rgba(74,46,16,0.15);
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 320px;
+  border: none;
+  display: block;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.social-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--brown-dark);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.social-btn:hover { background: var(--gold); color: var(--white); transform: translateY(-3px); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--brown-dark);
+  padding: 3rem 5% 1.5rem;
+  border-top: 1px solid rgba(200,151,42,0.2);
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+.footer-bottom {
+  text-align: center;
+  color: rgba(255,255,255,0.25);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem; right: 2rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 2rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.lightbox-close:hover { color: var(--gold); }
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-image-wrap { max-width: 400px; margin: 0 auto; }
+  .gallery-masonry { columns: 3; }
+  .booking-grid { grid-template-columns: 1fr; }
+  .contacts-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 4rem 5%; }
+  .gallery-masonry { columns: 2; }
+  .about-stats { gap: 1.5rem; }
+  .booking-form { padding: 1.8rem; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 420px) {
+  .gallery-masonry { columns: 2; }
+  .menu-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    Izmit Çay
+    <span>Ташкент · Türk Mutfağı</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="#booking" class="nav-cta">Забронировать</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about"    onclick="closeMobile()">О нас</a>
+  <a href="#menu"     onclick="closeMobile()">Меню</a>
+  <a href="#gallery"  onclick="closeMobile()">Галерея</a>
+  <a href="#reviews"  onclick="closeMobile()">Отзывы</a>
+  <a href="#contacts" onclick="closeMobile()">Контакты</a>
+  <a href="#booking"  onclick="closeMobile()">Забронировать столик</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-border-top"></div>
+  <div class="hero-border-bottom"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Türk Mutfağı · Ташкент</p>
+    <h1 class="hero-title">
+      Добро пожаловать<br>в <em>Izmit Çay</em>
+    </h1>
+    <p class="hero-subtitle">
+      Настоящая атмосфера турецкой кухни и отдыха в сердце Ташкента
+    </p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">Забронировать столик</a>
+      <a href="#menu" class="btn-outline">Посмотреть меню</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Листать</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=800&q=80"
+           alt="Интерьер ресторана Izmit Çay"
+           class="about-image">
+      <div class="about-image-frame"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-label reveal">Наша история</p>
+      <h2 class="section-title reveal reveal-delay-1">О ресторане</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <div class="divider-line"></div>
+        <span class="divider-ornament">✦</span>
+        <div class="divider-line"></div>
+      </div>
+      <p class="about-body reveal reveal-delay-2">
+        Izmit Çay — место, где встречаются традиции турецкой кухни и уютная атмосфера.
+        Здесь можно провести время с семьёй, друзьями или просто насладиться вкусной едой и отдыхом.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        Мы привезли в Ташкент подлинные рецепты из Измита — города на берегу Мраморного моря,
+        где турецкое гостеприимство стало образом жизни. Каждое блюдо — это история, рассказанная через вкус.
+      </p>
+      <div class="about-stats reveal reveal-delay-3">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Блюд</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Часов в день</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">★ 5.0</div>
+          <div class="stat-label">Рейтинг</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENU
+     ============================================================ -->
+<section id="menu">
+  <p class="section-label reveal">Наши предложения</p>
+  <h2 class="section-title reveal">Меню</h2>
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <span class="divider-ornament">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" data-cat="all">Всё меню</button>
+    <button class="menu-tab" data-cat="tea">☕ Чай</button>
+    <button class="menu-tab" data-cat="kebab">🥩 Кебабы</button>
+    <button class="menu-tab" data-cat="salad">🥗 Салаты</button>
+    <button class="menu-tab" data-cat="pastry">🍞 Выпечка</button>
+    <button class="menu-tab" data-cat="dessert">🍰 Десерты</button>
+    <button class="menu-tab" data-cat="drinks">🥤 Напитки</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <!-- TEA -->
+    <div class="menu-card visible" data-cat="tea">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Турецкий чай">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Турецкий чай</p>
+        <h3 class="menu-card-name">Çay — Двойной</h3>
+        <p class="menu-card-desc">Классический турецкий чёрный чай, заваренный в двойном чайнике. Подаётся в грушевидном стакане.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">12 000 сум</span>
+          <span class="menu-badge">Хит</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="tea">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&q=80" alt="Чай с яблоком">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Турецкий чай</p>
+        <h3 class="menu-card-name">Elma Çay — Яблочный</h3>
+        <p class="menu-card-desc">Ароматный яблочный чай — традиционный турецкий напиток с мягким сладковатым вкусом.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">15 000 сум</span>
+          <span class="menu-badge">Популярное</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEBABS -->
+    <div class="menu-card visible" data-cat="kebab">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=80" alt="Адана кебаб">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Кебабы</p>
+        <h3 class="menu-card-name">Adana Kebab</h3>
+        <p class="menu-card-desc">Сочный кебаб из рубленой баранины на углях, с острыми специями. Подаётся с лавашом и салатом.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">65 000 сум</span>
+          <span class="menu-badge">Хит</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="kebab">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Шиш кебаб">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Кебабы</p>
+        <h3 class="menu-card-name">Şiş Kebab</h3>
+        <p class="menu-card-desc">Маринованная говядина на шампурах, жаренная на мангале. Нежное мясо с дымным ароматом.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">70 000 сум</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="kebab">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="Донер кебаб">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Кебабы</p>
+        <h3 class="menu-card-name">Döner Kebab</h3>
+        <p class="menu-card-desc">Классический донер из говядины, завёрнутый в лаваш с овощами и фирменным соусом.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">45 000 сум</span>
+          <span class="menu-badge">Популярное</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALADS -->
+    <div class="menu-card visible" data-cat="salad">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Турецкий салат">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Салаты</p>
+        <h3 class="menu-card-name">Çoban Salata</h3>
+        <p class="menu-card-desc">Пастушеский салат из свежих помидоров, огурца, перца, лука, петрушки и оливкового масла.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">28 000 сум</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="salad">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="Мезе">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Салаты</p>
+        <h3 class="menu-card-name">Meze Tabağı</h3>
+        <p class="menu-card-desc">Ассорти закусок: хумус, баба-гануш, долма и маринованные овощи. Идеально к чаю.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">50 000 сум</span>
+          <span class="menu-badge">Для двоих</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASTRY -->
+    <div class="menu-card visible" data-cat="pastry">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Турецкий хлеб">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Выпечка</p>
+        <h3 class="menu-card-name">Simit — Симит</h3>
+        <p class="menu-card-desc">Традиционный турецкий хлебный кольцеобразный бублик, покрытый кунжутом. Подаётся тёплым.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">18 000 сум</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="pastry">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1571167530149-c1105da4c2f0?w=600&q=80" alt="Пита">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Выпечка</p>
+        <h3 class="menu-card-name">Pide — Пиде</h3>
+        <p class="menu-card-desc">Турецкая лодочка-пицца с начинкой из мяса, сыра и яйца. Хрустящее тесто, сочная начинка.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">55 000 сум</span>
+          <span class="menu-badge">Хит</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-card visible" data-cat="dessert">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&q=80" alt="Пахлава">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Десерты</p>
+        <h3 class="menu-card-name">Baklava — Пахлава</h3>
+        <p class="menu-card-desc">Многослойное медово-ореховое лакомство из тончайшего теста. Классический турецкий десерт.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">35 000 сум</span>
+          <span class="menu-badge">Популярное</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="dessert">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Кюнефе">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Десерты</p>
+        <h3 class="menu-card-name">Künefe — Кюнефе</h3>
+        <p class="menu-card-desc">Горячий сырный десерт из кадаифского теста, пропитанный сладким сиропом с фисташками.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">42 000 сум</span>
+          <span class="menu-badge">Хит</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-card visible" data-cat="drinks">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1495747702096-e9a5e08b6424?w=600&q=80" alt="Айран">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Напитки</p>
+        <h3 class="menu-card-name">Ayran — Айран</h3>
+        <p class="menu-card-desc">Освежающий кисломолочный напиток — идеальное сопровождение к кебабам и горячим блюдам.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">14 000 сум</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible" data-cat="drinks">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80" alt="Турецкий кофе">
+      <div class="menu-card-body">
+        <p class="menu-card-category">Напитки</p>
+        <h3 class="menu-card-name">Türk Kahvesi</h3>
+        <p class="menu-card-desc">Настоящий турецкий кофе, сваренный в медной джезве. Густой, ароматный, с характером.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">25 000 сум</span>
+          <span class="menu-badge">Популярное</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /menu-grid -->
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery">
+  <p class="section-label reveal">Моменты и эмоции</p>
+  <h2 class="section-title reveal">Галерея</h2>
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <span class="divider-ornament">✦</span>
+    <div class="divider-line"></div>
+  </div>
+  <p class="section-desc reveal">Интерьер, блюда, напитки и атмосфера нашего ресторана</p>
+
+  <div class="gallery-masonry reveal">
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Интерьер ресторана">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Интерьер</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=80" alt="Кебаб">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Блюда</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Чай">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Напитки</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600&q=80" alt="Атмосфера">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Атмосфера</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&q=80" alt="Пахлава">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Десерты</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Шиш кебаб">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Кебабы</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Обстановка">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Интерьер</span></div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1495747702096-e9a5e08b6424?w=600&q=80" alt="Напитки">
+      <div class="gallery-item-overlay"><span class="gallery-item-label">Напитки</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     REVIEWS
+     ============================================================ -->
+<section id="reviews">
+  <p class="section-label reveal">Отзывы гостей</p>
+  <h2 class="section-title reveal">Что говорят наши гости</h2>
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <span class="divider-ornament">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        Отличная атмосфера и вкусная турецкая кухня. Адана-кебаб просто тает во рту,
+        а турецкий чай подают так, как полагается — в настоящем грушевидном стакане.
+        Буду возвращаться снова!
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pravatar.cc/80?img=12" alt="Алишер">
+        <div>
+          <div class="review-name">Алишер Р.</div>
+          <div class="review-date">Ташкент · Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        Уютное место для отдыха с друзьями. Пришли большой компанией — нас прекрасно разместили,
+        обслуживание быстрое и внимательное. Пиде и кюнефе рекомендую обязательно!
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pravatar.cc/80?img=25" alt="Нилуфар">
+        <div>
+          <div class="review-name">Нилуфар М.</div>
+          <div class="review-date">Ташкент · Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        Наконец-то в Ташкенте появился настоящий турецкий ресторан. Интерьер продуманный,
+        атмосфера как в Стамбуле. Донер и симит — лучшее, что я пробовал в городе.
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pravatar.cc/80?img=33" alt="Тимур">
+        <div>
+          <div class="review-name">Тимур К.</div>
+          <div class="review-date">Ташкент · Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        Приятное заведение с настоящим турецким гостеприимством. Персонал внимательный,
+        еда свежая, цены адекватные. Пахлава — просто объедение. Приду ещё!
+      </p>
+      <div class="review-author">
+        <img class="review-avatar" src="https://i.pravatar.cc/80?img=47" alt="Зарина">
+        <div>
+          <div class="review-name">Зарина У.</div>
+          <div class="review-date">Ташкент · Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     BOOKING
+     ============================================================ -->
+<section id="booking">
+  <p class="section-label reveal">Зарезервируйте место</p>
+  <h2 class="section-title reveal">Забронировать столик</h2>
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <span class="divider-ornament">✦</span>
+    <div class="divider-line"></div>
+  </div>
+  <p class="section-desc reveal">
+    Зарезервируйте столик онлайн или позвоните нам напрямую.<br>
+    Мы работаем каждый день с 17:00 до 00:00.
+  </p>
+
+  <div class="booking-form reveal">
+    <div class="booking-grid" id="bookingFormInner">
+
+      <div class="form-group">
+        <label class="form-label" for="bName">Ваше имя</label>
+        <input class="form-input" type="text" id="bName" placeholder="Алишер Каримов">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bPhone">Телефон</label>
+        <input class="form-input" type="tel" id="bPhone" placeholder="+998 90 000 00 00">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bGuests">Количество гостей</label>
+        <select class="form-input" id="bGuests">
+          <option value="" disabled selected>Выберите</option>
+          <option>1 гость</option>
+          <option>2 гостя</option>
+          <option>3–4 гостя</option>
+          <option>5–6 гостей</option>
+          <option>7–10 гостей</option>
+          <option>Более 10</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="bDate">Дата</label>
+        <input class="form-input" type="date" id="bDate">
+      </div>
+
+      <div class="form-group full">
+        <label class="form-label" for="bTime">Время</label>
+        <select class="form-input" id="bTime">
+          <option value="" disabled selected>Выберите время</option>
+          <option>17:00</option>
+          <option>17:30</option>
+          <option>18:00</option>
+          <option>18:30</option>
+          <option>19:00</option>
+          <option>19:30</option>
+          <option>20:00</option>
+          <option>20:30</option>
+          <option>21:00</option>
+          <option>21:30</option>
+          <option>22:00</option>
+          <option>22:30</option>
+          <option>23:00</option>
+          <option>23:30</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="booking-submit" onclick="submitBooking()">
+      Забронировать столик
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACTS
+     ============================================================ -->
+<section id="contacts">
+  <p class="section-label reveal">Как нас найти</p>
+  <h2 class="section-title reveal">Контакты</h2>
+  <div class="section-divider reveal">
+    <div class="divider-line"></div>
+    <span class="divider-ornament">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="contacts-grid reveal">
+    <div class="contact-info">
+      <h3>Приходите в гости</h3>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <strong>Адрес</strong>
+          <span>ул. 1-я Зангори, Ташкент</span>
+          <span style="font-size:0.82rem;color:var(--text-light);margin-top:2px;">Узбекистан</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <strong>Телефон</strong>
+          <a href="tel:+998998495064">+998 99 849 50 64</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail">
+          <strong>Часы работы</strong>
+          <span>17:00 — 00:00</span>
+          <span style="font-size:0.82rem;color:var(--text-light);margin-top:2px;">Ежедневно, без выходных</span>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-btn" title="Instagram">📷</a>
+        <a href="#" class="social-btn" title="Telegram">✈️</a>
+        <a href="tel:+998998495064" class="social-btn" title="Позвонить">📞</a>
+      </div>
+    </div>
+
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2997.3!2d69.3275426!3d41.2907569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38aef50026049d83%3A0x55e6473595343b75!2sIzmit+cay!5e0!3m2!1sru!2suz!4v1"
+        allowfullscreen
+        loading="lazy"
+        title="Izmit Çay на карте">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-top">
+    <a href="#" class="footer-logo">Izmit Çay</a>
+    <div class="footer-links">
+      <a href="#about">О нас</a>
+      <a href="#menu">Меню</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#booking">Бронирование</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Izmit Çay · Турецкий ресторан · Ташкент · ул. 1-я Зангори · +998 99 849 50 64
+  </div>
+</footer>
+
+<!-- ============================================================
+     LIGHTBOX (gallery)
+     ============================================================ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ============================================================
+     BOOKING CONFIRMATION MODAL CARD
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-top">
+      <div class="modal-seal">✦</div>
+      <h3 class="modal-title">Столик забронирован!</h3>
+      <p class="modal-subtitle">Izmit Çay · Ташкент</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-row">
+        <span class="modal-icon">👤</span>
+        <div>
+          <div class="modal-row-label">Гость</div>
+          <div class="modal-row-value" id="mName">—</div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <span class="modal-icon">📞</span>
+        <div>
+          <div class="modal-row-label">Телефон</div>
+          <div class="modal-row-value" id="mPhone">—</div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <span class="modal-icon">👥</span>
+        <div>
+          <div class="modal-row-label">Гостей</div>
+          <div class="modal-row-value" id="mGuests">—</div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <span class="modal-icon">📅</span>
+        <div>
+          <div class="modal-row-label">Дата и время</div>
+          <div class="modal-row-value" id="mDateTime">—</div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <span class="modal-icon">📍</span>
+        <div>
+          <div class="modal-row-label">Адрес</div>
+          <div class="modal-row-value">ул. 1-я Зангори, Ташкент</div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <span class="modal-icon">🕐</span>
+        <div>
+          <div class="modal-row-label">Работаем</div>
+          <div class="modal-row-value">17:00 — 00:00 ежедневно</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-note">
+      Мы свяжемся с вами для подтверждения.<br>
+      Телефон: <a href="tel:+998998495064">+998 99 849 50 64</a>
+    </div>
+    <button class="modal-close-btn" id="modalCloseBtn">Закрыть</button>
+  </div>
+</div>
+
+<style>
+/* ============================================================
+   BOOKING MODAL CARD
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,5,0,0.82);
+  backdrop-filter: blur(6px);
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-card {
+  background: var(--cream);
+  border-radius: 8px;
+  max-width: 420px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,151,42,0.25);
+  animation: modalPop 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.82) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.modal-top {
+  background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 100%);
+  padding: 2.2rem 2rem 1.8rem;
+  text-align: center;
+  position: relative;
+  border-bottom: 3px solid var(--gold);
+}
+
+/* decorative corner lines */
+.modal-top::before,
+.modal-top::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: rgba(200,151,42,0.4);
+  border-style: solid;
+}
+.modal-top::before { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.modal-top::after  { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+
+.modal-seal {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--brown-dark);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  box-shadow: 0 4px 16px rgba(200,151,42,0.5);
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.modal-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.modal-body {
+  padding: 1.6rem 1.8rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+.modal-row:last-child { border-bottom: none; }
+
+.modal-icon {
+  font-size: 1.1rem;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.modal-row-label {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 2px;
+}
+
+.modal-row-value {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+}
+
+.modal-note {
+  background: var(--cream-dark);
+  margin: 0 1.8rem 1.4rem;
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  text-align: center;
+  line-height: 1.6;
+  border-left: 3px solid var(--gold);
+}
+.modal-note a { color: var(--gold); font-weight: 700; text-decoration: none; }
+.modal-note a:hover { text-decoration: underline; }
+
+.modal-close-btn {
+  display: block;
+  width: calc(100% - 3.6rem);
+  margin: 0 1.8rem 1.8rem;
+  padding: 0.85rem;
+  background: var(--gold);
+  color: var(--brown-dark);
+  border: none;
+  border-radius: 4px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+}
+.modal-close-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ============================================================
+   ACTIVE NAV LINK highlight
+   ============================================================ */
+.nav-links a.active-nav {
+  color: var(--gold-light) !important;
+}
+.nav-links a.active-nav::after {
+  right: 0 !important;
+}
+</style>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+
+/* ================================================================
+   1. SMOOTH SCROLL — all anchor links navigate on one page
+   ================================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const targetId = link.getAttribute('href');
+    if (targetId === '#') return; // top-of-page link, allow default
+    const target = document.querySelector(targetId);
+    if (!target) return;
+    e.preventDefault();
+    // Account for fixed navbar height (70px)
+    const navH = 70;
+    const top = target.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({ top, behavior: 'smooth' });
+    // Close mobile menu if open
+    closeMobile();
+  });
+});
+
+/* ================================================================
+   2. ACTIVE NAV LINK — highlights current section while scrolling
+   ================================================================ */
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+const sections = ['hero','about','menu','gallery','reviews','booking','contacts']
+  .map(id => document.getElementById(id)).filter(Boolean);
+
+function updateActiveNav() {
+  const scrollY = window.scrollY + 120; // offset so it triggers a bit early
+  let current = sections[0];
+  sections.forEach(sec => {
+    if (sec.offsetTop <= scrollY) current = sec;
+  });
+  navAnchors.forEach(a => {
+    a.classList.remove('active-nav');
+    if (a.getAttribute('href') === '#' + current.id) a.classList.add('active-nav');
+  });
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav(); // run once on load
+
+/* ================================================================
+   3. MOBILE MENU
+   ================================================================ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+}
+
+/* ================================================================
+   4. MENU CATEGORY TABS
+   ================================================================ */
+const tabs  = document.querySelectorAll('.menu-tab');
+const cards = document.querySelectorAll('.menu-card');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    let delay = 0;
+    cards.forEach(card => {
+      card.classList.remove('visible');
+      if (cat === 'all' || card.dataset.cat === cat) {
+        const d = delay;
+        setTimeout(() => card.classList.add('visible'), 10 + d * 40);
+        delay++;
+      }
+    });
+  });
+});
+
+/* ================================================================
+   5. GALLERY LIGHTBOX
+   ================================================================ */
+const lightbox    = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lbClose     = document.getElementById('lightboxClose');
+
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+lbClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeModal(); }
+});
+
+/* ================================================================
+   6. BOOKING FORM + CONFIRMATION MODAL CARD
+   ================================================================ */
+const dateInput = document.getElementById('bDate');
+dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+
+const overlay       = document.getElementById('modalOverlay');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+function openModal(data) {
+  // Fill in the card details
+  document.getElementById('mName').textContent    = data.name;
+  document.getElementById('mPhone').textContent   = data.phone;
+  document.getElementById('mGuests').textContent  = data.guests;
+
+  // Format the date nicely in Russian style
+  const [y,m,d] = data.date.split('-');
+  const months  = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+  const dateStr = `${parseInt(d)} ${months[parseInt(m)-1]} ${y}`;
+  document.getElementById('mDateTime').textContent = `${dateStr} в ${data.time}`;
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+modalCloseBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+function submitBooking() {
+  const name   = document.getElementById('bName').value.trim();
+  const phone  = document.getElementById('bPhone').value.trim();
+  const guests = document.getElementById('bGuests').value;
+  const date   = document.getElementById('bDate').value;
+  const time   = document.getElementById('bTime').value;
+
+  // Simple validation with field highlighting
+  let valid = true;
+  [
+    { el: document.getElementById('bName'),   val: name },
+    { el: document.getElementById('bPhone'),  val: phone },
+    { el: document.getElementById('bGuests'), val: guests },
+    { el: document.getElementById('bDate'),   val: date },
+    { el: document.getElementById('bTime'),   val: time },
+  ].forEach(({ el, val }) => {
+    if (!val) {
+      el.style.borderColor = '#e05555';
+      valid = false;
+      // Remove red border after user starts typing
+      el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+      el.addEventListener('change', () => el.style.borderColor = '', { once: true });
+    }
+  });
+
+  if (!valid) return;
+
+  // Show the confirmation modal card
+  openModal({ name, phone, guests, date, time });
+}
+
+/* ================================================================
+   7. SCROLL REVEAL (intersection observer)
+   ================================================================ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ================================================================
+   8. NAVBAR OPACITY ON SCROLL
+   ================================================================ */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 60
+    ? 'rgba(26,15,5,0.98)'
+    : 'rgba(26,15,5,0.92)';
+}, { passive: true });
+
+</script>
+
+</body>
+</html>
